@@ -1,0 +1,59 @@
+MODEL INTERPRETABILITY REPORT
+==================================================
+
+Feature Importance Summary
+--------------------------
+                                                     feature   importance  importance_std
+42  period_new_house_sell_through_relative_to_sector_id_mean  4809.623047     6767.835938
+5               period_new_house_sell_through_nearby_sectors  4391.304199     4241.468262
+47                      month_div_num_new_house_transactions  3912.644531     5000.432617
+0                              period_new_house_sell_through  3328.128174     4671.331543
+40                                        sector_market_rank  3142.195068     4387.752930
+32                                                      房地产税  2748.529541     3165.407227
+41    area_new_house_transactions_relative_to_sector_id_mean  2614.116699     2625.773193
+39                       amount_new_house_transactions_lag_3  2563.722168     3827.798096
+29                                                      房价上涨  2491.840576     2612.722168
+31                                                     房地产开发  2285.960449     4658.345703
+19                      supermarket_convenience_stores_dense  1888.615723     1801.165405
+24                                      unranked_malls_dense  1821.913452     1313.017700
+34                                                        购房  1738.176758     1711.307129
+49                                      month_div_is_weekend  1685.456665     2053.526367
+10                                  number_of_jewelry_stores  1597.640625      914.138306
+30                                                      房价走势  1510.121216     1985.909912
+35                                                        限售  1366.975708     2294.771729
+11                            number_of_catering_food_stores  1288.007446     1391.807129
+43                  num_new_house_transactions_mean_by_month  1172.268433     1032.387085
+28       medical_health_disease_prevention_institution_dense  1164.829346     1659.128662
+
+Individual Prediction Explanation
+---------------------------------
+                                                     feature  feature_value   shap_value     abs_shap
+32                                                      房地产税    2530.000000 -9159.133789  9159.133789
+5               period_new_house_sell_through_nearby_sectors       7.440000  7407.890137  7407.890137
+44                   num_new_house_transactions_std_by_month     143.328154  4815.945312  4815.945312
+24                                      unranked_malls_dense       0.000000 -4648.138184  4648.138184
+47                      month_div_num_new_house_transactions       0.012500  4239.861328  4239.861328
+42  period_new_house_sell_through_relative_to_sector_id_mean       0.460049 -4090.615234  4090.615234
+41    area_new_house_transactions_relative_to_sector_id_mean       1.745140  3190.532715  3190.532715
+11                            number_of_catering_food_stores       4.000000 -3009.434082  3009.434082
+0                              period_new_house_sell_through      16.060000  2969.206299  2969.206299
+34                                                        购房    2394.000000 -2818.610107  2818.610107
+
+Feature Interactions
+--------------------
+                                                   feature1                                      feature2  interaction_strength
+0              period_new_house_sell_through_nearby_sectors                                         房地产开发           1622.133789
+1                             period_new_house_sell_through                                         房地产开发           1217.861206
+2              period_new_house_sell_through_nearby_sectors                 period_new_house_sell_through           1020.746399
+3  period_new_house_sell_through_relative_to_sector_id_mean                 period_new_house_sell_through            917.192444
+4  period_new_house_sell_through_relative_to_sector_id_mean          month_div_num_new_house_transactions            871.728821
+5  period_new_house_sell_through_relative_to_sector_id_mean                                          房地产税            813.769165
+6  period_new_house_sell_through_relative_to_sector_id_mean  period_new_house_sell_through_nearby_sectors            801.057251
+7                      month_div_num_new_house_transactions                            sector_market_rank            748.978821
+8              period_new_house_sell_through_nearby_sectors                                          房地产税            719.555481
+9                             period_new_house_sell_through                                          房价上涨            697.501770
+
+Business Insights Summary
+-------------------------
+{'time_features': ['month_div_num_new_house_transactions', 'month_div_is_weekend', 'num_new_house_transactions_mean_by_month', 'num_new_house_transactions_std_by_month', 'is_weekend_mean_by_month', 'month_div_quarter', 'sector_id_std_by_month'], 'market_features': ['month_div_num_new_house_transactions', 'area_new_house_transactions_relative_to_sector_id_mean', 'amount_new_house_transactions_lag_3', 'num_new_house_transactions_mean_by_month', 'num_new_house_transactions_std_by_month', 'transaction_amount', 'num_land_transactions'], 'location_features': ['period_new_house_sell_through_relative_to_sector_id_mean', 'period_new_house_sell_through_nearby_sectors', 'sector_market_rank', 'area_new_house_transactions_relative_to_sector_id_mean', 'sector_id_std_by_month'], 'economic_features': ['gdp_per_capita_yuan'], 'top_feature': 'period_new_house_sell_through_relative_to_sector_id_mean'}
+
